@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO highly optimized for "dash paper wallet" -->
+    <title>Dash Paper Wallet | Secure Dash Paper Wallet Generator</title>
+    <meta name="description" content="Generate a secure Dash paper wallet instantly. Create a Dash address with private key, QR codes and step-by-step instructions to import your Dash paper wallet into Dash Core, Dash Electrum and mobile wallets." />
+    <meta name="keywords" content="dash paper wallet, dash paper wallet generator, dash wallet, dash cold storage, dash private key, dash address generator, create dash paper wallet, offline dash wallet" />
+    <meta name="author" content="Dash Paper Wallet Generator">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Dash Paper Wallet Generator - Create a Secure Dash Paper Wallet" />
+    <meta property="og:description" content="Create a secure Dash paper wallet in your browser. Generate a Dash address and private key, print your Dash paper wallet and import it into Dash wallets easily." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://dashpaperwallet.com">
+	<link rel="icon" type="image/x-icon" href="favicon.png">
+
+    <!-- CSS / UI -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Dash-inspired color palette */
+        :root {
+            --dash-blue: #008de4;       /* primary Dash blue */
+            --dash-dark: #0056a6;       /* darker accent */
+            --dash-light: #e6f4ff;      /* light blue background */
+            --dash-bg: #f3f6fb;         /* overall page background */
+            --dash-border: #d6e4f5;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, var(--dash-blue) 0%, var(--dash-dark) 35%, var(--dash-bg) 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .main-container {
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+            padding: 40px 30px;
+            margin: 20px auto;
+            max-width: 980px;
+            border: 1px solid var(--dash-border);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-section h1 {
+            color: var(--dash-blue);
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 0.03em;
+        }
+
+        .logo-section p {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+        .tagline-badge {
+            display: inline-block;
+            background: var(--dash-light);
+            color: var(--dash-dark);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+        }
+
+        .btn-generate {
+            background: var(--dash-blue);
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-generate i {
+            margin-right: 8px;
+        }
+
+        .btn-generate:hover {
+            background: var(--dash-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(0, 141, 228, 0.35);
+        }
+
+        .result-box {
+            background: #f8fafc;
+            border: 1px solid var(--dash-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dash-blue);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        .address-display {
+            background: #ffffff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--dash-border);
+            border-left: 4px solid var(--dash-blue);
+            word-break: break-all;
+            font-family: "Courier New", monospace;
+            font-size: 14px;
+        }
+
+        .copy-btn {
+            font-size: 12px;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .warning-box {
+            background: #fff7e0;
+            border: 1px solid #ffe08a;
+            border-left: 4px solid #ffc107;
+            padding: 16px 18px;
+            border-radius: 10px;
+            margin: 20px 0 10px;
+        }
+
+        .warning-box h5 {
+            margin-bottom: 6px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .info-section {
+            margin-top: 36px;
+        }
+
+        .info-section h2 {
+            color: var(--dash-blue);
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .info-section h3 {
+            color: var(--dash-dark);
+            font-size: 19px;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .step-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border: 1px solid var(--dash-border);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--dash-blue);
+            color: #ffffff;
+            border-radius: 999px;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .step-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .faq-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border: 1px solid var(--dash-border);
+        }
+
+        .faq-card h5 {
+            margin-bottom: 6px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .faq-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .best-practices {
+            background: var(--dash-light);
+            border-radius: 12px;
+            border: 1px solid var(--dash-border);
+            padding: 18px 20px;
+        }
+
+        .best-practices h5 {
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .best-practices ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 14px;
+        }
+
+        code {
+            background: #212529;
+            color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 576px) {
+            .main-container {
+                padding: 24px 18px;
+            }
+
+            .btn-generate {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <div class="logo-section">
+                <div class="tagline-badge">
+                    SECURE OFFLINE DASH PAPER WALLET
+                </div>
+				<div class="text-center mb-3" style="margin-top: 15px;">
+					<a href="https://github.com/maximuscz/dashpaperwallet.com" target="_blank" class="btn btn-dark" style="border-radius: 999px; padding: 8px 20px; font-weight: 600;">
+					<i class="fab fa-github"></i> GitHub
+					</a>
+				</div>
+                <!-- H1 for main keyword -->
+                <h1><i class="fas fa-wallet"></i> Dash Paper Wallet Generator</h1>
+                <p>
+                    Generate a secure Dash paper wallet directly in your browser. Create a Dash address and private key, then print or store your Dash paper wallet for safe cold storage.
+                </p>
+            </div>
+
+            <div class="text-center mb-4">
+                <button class="btn btn-primary btn-generate" id="generateBtn">
+                    <i class="fas fa-key"></i> Generate New Dash Paper Wallet
+                </button>
+                <p class="mt-2 text-muted" style="font-size: 13px;">
+                    Client-side generation • No data sent to any server
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <h5><i class="fas fa-exclamation-triangle"></i> Security Warning</h5>
+                <p class="mb-0">
+                    <strong>Important:</strong> This Dash paper wallet generator runs entirely in your browser. 
+                    Never share your private key with anyone and always store your printed Dash paper wallet in a safe, offline place. 
+                    For large amounts of Dash, consider using a hardware wallet.
+                </p>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <h2 class="section-title">
+                    <i class="fas fa-check-circle text-success"></i> Your Dash Paper Wallet
+                </h2>
+                <p class="section-subtitle">
+                    Below is the public Dash address and the private key for your newly generated Dash paper wallet.
+                </p>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Dash Address (Public):</label>
+                    <div class="address-display" id="addressDisplay"></div>
+                    <button class="btn btn-sm btn-outline-primary copy-btn mt-2" onclick="copyToClipboard('addressDisplay')">
+                        <i class="fas fa-copy"></i> Copy Address
+                    </button>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Private Key (WIF):</label>
+                    <div class="address-display text-danger" id="privateKeyDisplay"></div>
+                    <button class="btn btn-sm btn-outline-danger copy-btn mt-2" onclick="copyToClipboard('privateKeyDisplay')">
+                        <i class="fas fa-copy"></i> Copy Private Key
+                    </button>
+                </div>
+
+                <div class="alert alert-danger mt-3 mb-0">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>Keep your private key secret!</strong> Anyone with access to the private key of this Dash paper wallet can spend all funds stored on it.
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>How to Use Your Dash Paper Wallet</h2>
+                <p>
+                    After you generate and print your Dash paper wallet, you can safely send Dash to the public address and store it offline. 
+                    When you are ready to spend your funds, you will need to import or sweep the private key into a Dash wallet.
+                </p>
+
+                <h3><i class="fas fa-desktop"></i> Import Dash Paper Wallet into Dash Core (Desktop)</h3>
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <p>Download and install <a href="https://www.dash.org/downloads/" target="_blank" rel="noopener">Dash Core</a> from the official Dash website.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <p>Open Dash Core and wait for the wallet to fully sync with the Dash blockchain.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <p>Go to <strong>Help</strong> → <strong>Debug Window</strong> → <strong>Console</strong> tab.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <p>Type: <code>importprivkey "your_private_key_here"</code> and press Enter.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <p>Dash Core will rescan the blockchain. Your Dash paper wallet balance will appear under your wallet addresses.</p>
+                </div>
+
+                <h3><i class="fas fa-bolt"></i> Import Dash Paper Wallet into Dash Electrum</h3>
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <p>Download <a href="https://github.com/pshenmic/electrum-dash" target="_blank" rel="noopener">Dash Electrum</a> wallet.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <p>Create a new wallet or open an existing wallet where you want to move your Dash paper wallet funds.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <p>Go to <strong>Wallet</strong> → <strong>Private Keys</strong> → <strong>Import</strong>.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <p>Paste the private key from your Dash paper wallet and click <strong>Import</strong>.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <p>Your Dash paper wallet funds will be visible in your Dash Electrum wallet.</p>
+                </div>
+
+                <h3><i class="fas fa-mobile-alt"></i> Sweep Dash Paper Wallet into Mobile Wallets</h3>
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <p>Download an official Dash mobile wallet from the App Store or Google Play.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <p>Open the app and go to <strong>Settings</strong> or the main menu.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <p>Look for an option such as <strong>Import Private Key</strong> or <strong>Sweep Paper Wallet</strong>.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <p>Scan the QR code of your Dash paper wallet or manually enter the private key.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <p>Confirm the action. Your Dash from the paper wallet will be transferred (swept) into your mobile wallet address.</p>
+                </div>
+
+                <h2 class="mt-5">Dash Paper Wallet FAQ</h2>
+
+                <div class="faq-card">
+                    <h5><i class="fas fa-question-circle"></i> What is a Dash paper wallet?</h5>
+                    <p>
+                        A Dash paper wallet is an offline, physical backup of your Dash address and private key. 
+                        It’s usually printed on paper and used for secure, long-term cold storage of Dash.
+                    </p>
+                </div>
+
+                <div class="faq-card">
+                    <h5><i class="fas fa-question-circle"></i> Is this Dash paper wallet generator safe?</h5>
+                    <p>
+                        This Dash paper wallet generator runs entirely in your browser using JavaScript. 
+                        No Dash address or private key is sent to any server. 
+                        For maximum security, generate your Dash paper wallet on an offline device and print it directly.
+                    </p>
+                </div>
+
+                <div class="faq-card">
+                    <h5><i class="fas fa-question-circle"></i> Can I reuse the same Dash paper wallet address?</h5>
+                    <p>
+                        Yes, you can send Dash to the same paper wallet address multiple times. 
+                        However, for better privacy and security, many users prefer creating a new Dash paper wallet for large or separate holdings.
+                    </p>
+                </div>
+
+                <div class="faq-card">
+                    <h5><i class="fas fa-question-circle"></i> What happens if I lose my Dash paper wallet?</h5>
+                    <p>
+                        If you lose the Dash paper wallet and you do not have the private key backed up anywhere else, 
+                        you will permanently lose access to the funds stored on that wallet. 
+                        Always keep multiple secure backups of your Dash paper wallet.
+                    </p>
+                </div>
+
+                <div class="best-practices mt-4">
+                    <h5><i class="fas fa-info-circle"></i> Best Practices for Your Dash Paper Wallet</h5>
+                    <ul>
+                        <li>Print your Dash paper wallet and store it in a secure, offline location.</li>
+                        <li>Never store the private key unencrypted on an internet-connected device.</li>
+                        <li>Create multiple backups of your Dash paper wallet and store them in different safe places.</li>
+                        <li>Consider using a hardware wallet for very large Dash holdings.</li>
+                        <li>Always double-check the Dash address before sending large transactions.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS / Crypto -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@dashevo/dashcore-lib/dist/dashcore-lib.min.js"></script>
+
+    <script>
+      // Generate a valid Dash address + WIF private key
+      const { PrivateKey } = dashcore;
+
+      function generateDashWallet() {
+        const pk = PrivateKey();
+        const wif = toWIF();                   // WIF private key for Dash
+        const address = pk.toAddress().toString(); // P2PKH Dash address (usually starts with 'X')
+        return { address, wif };
+      }
+
+      document.getElementById('generateBtn').addEventListener('click', () => {
+        const { address, wif } = generateDashWallet();
+        document.getElementById('addressDisplay').textContent = address;
+        document.getElementById('privateKeyDisplay').textContent = wif;
+        document.getElementById('resultBox').classList.add('show');
+      });
+
+      function copyToClipboard(elementId) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        const text = el.textContent.trim();
+        if (!text) return;
+
+        navigator.clipboard.writeText(text).then(() => {
+          // You can add a small visual feedback if you want
+        }).catch(() => {
+          // Fallback if clipboard fails
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        });
+      }
+    </script>
+</body>
+</html>
